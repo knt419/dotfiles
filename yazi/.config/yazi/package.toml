@@ -3,11 +3,6 @@ use = "Rolv-Apneseth/starship"
 rev = "159eaba"
 hash = "7de446280b1ba8c49ffd86dbc24bbbe6"
 
-[[plugin.deps]]
-use = "knt419/bottom"
-rev = "2137547"
-hash = "8beca68949ca8ac7d772fed7b6b08f1b"
-
 [[flavor.deps]]
 use = "ojas-bhagavath/tokyonight:tokyonight-moon"
 rev = "a375da8"
