@@ -8,5 +8,5 @@ nushell/.config/nushell/history.sqlite3
 nushell/.config/nushell/history.sqlite3-shm
 nushell/.config/nushell/history.sqlite3-wal
 yazi/.config/yazi/flavors
-yazi/.config/yazi/plugins/full-border.yazi
-yazi/.config/yazi/plugins/starship.yazi
+# yazi のプラグイン/flavor は package.toml を唯一の情報源として `ya pkg install` で再生成する
+yazi/.config/yazi/plugins

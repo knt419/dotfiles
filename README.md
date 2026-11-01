@@ -26,7 +26,7 @@ dotfiles/                  ← stow ディレクトリ（target は既定で親 
 ├── windows/.hyper.js .nyagos profiles.json   ← %USERPROFILE% 用（Linux では stow しない）
 ├── xonsh/.xonshrc
 ├── xorg/.Xmodmap
-└── yazi/.config/yazi/...
+└── yazi/.config/yazi/{init.lua,yazi.toml,keymap.toml,theme.toml,package.toml}
 ```
 
 リポジトリ自身のファイル（`README.md`, `.gitignore`）はステイショナリなので
@@ -54,6 +54,20 @@ stow -n -v nvim
 
 複数ホストで同じパッケージを差分管理したくなったら `--no-folding`
 （ディレクトリを畳まず 1 ファイル 1 リンクにする）が使える。
+
+### yazi は stow 後に依存を取得する
+
+`plugins/` と `flavors/` は追跡せず、`package.toml` を唯一の情報源として
+`ya pkg install` で再生成する。`init.lua` がプラグインを `require` するので、
+**stow しただけでは yazi は起動しない**（`Error: Lua runtime failed`）。
+
+```sh
+cd ~/dotfiles && stow -v yazi
+ya pkg install            # 依存: starship.yazi, bottom.yazi, tokyonight-moon flavor
+```
+
+プラグインを増やすときは `ya pkg add <owner>/<repo>` を使う。`package.toml` だけが
+更新されるので、取得物はコミットされない。
 
 ### Windows 側（.hyper.js / .nyagos / profiles.json）
 
