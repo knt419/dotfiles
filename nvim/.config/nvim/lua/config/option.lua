@@ -41,6 +41,8 @@ opt.guifont = 'Maple Mono NF CN:h16'
 -- opt.guifont = 'OperatorMono Nerd Font:h16'
 opt.guifontwide = 'Maple Mono NF CN:h16'
 -- opt.guifontwide = 'HackGen Console NF:h15'
+-- ui2: timeout / maxheight are 'messagesopt' items now (msg.timeout & msg.cmd.height were removed)
+opt.messagesopt = 'hit-enter,history:500,progress:c,timeout:5000,maxheight:50'
 opt.tabstop = 4
 opt.expandtab = true
 opt.shiftwidth = 4
@@ -59,8 +61,7 @@ opt.ignorecase = true
 opt.smartcase = true
 opt.infercase = true
 
-opt.diffopt = { 'filler', 'vertical', 'internal', algorithm = 'histogram', 'indent-heuristic', inline = 'char', context = 3, linematch = 60,
-    'followwrap' }
+opt.diffopt = 'internal,filler,vertical,indent-heuristic,algorithm:histogram,inline:char,context:3,linematch:60,followwrap'
 
 opt.laststatus = 3
 opt.showtabline = 2
@@ -160,15 +161,11 @@ vim.api.nvim_create_autocmd('UIEnter', {
                     wmsg = 'msg',
                     typed_cmd = 'cmd',
                 },
-                cmd = {
-                    height = 0.5,
-                },
                 dialog = {
                     height = 0.5,
                 },
                 msg = {
                     height = 0.3,
-                    timeout = 5000,
                 },
                 pager = {
                     height = 0.5,
