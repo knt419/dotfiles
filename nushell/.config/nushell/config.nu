@@ -19,6 +19,7 @@
 mkdir ($nu.data-dir | path join "vendor/autoload")
 let autoload = ($nu.data-dir | path join "vendor/autoload")
 
+$env.config.show_banner = false
 # starship（Omarchy/Windows 共通。条件分岐の外で毎回生成）
 ^starship init nu | save -f ($autoload | path join "starship.nu")
 
