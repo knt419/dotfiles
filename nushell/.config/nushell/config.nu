@@ -132,7 +132,9 @@ if not ($env | get -o PREFIX | is-empty) and ($env.PREFIX | str contains "com.te
 
 def --env y [...args] {
     let tmp = (mktemp -t "yazi-cwd.XXXXXX")
-    ^yazi-flow ...$args --cwd-file $tmp
+    # yazi-flow があれば優先、無ければ yazi にフォールバック
+    let yazi_bin = (if (which yazi-flow | is-not-empty) { "yazi-flow" } else { "yazi" })
+    ^$yazi_bin ...$args --cwd-file $tmp
     let cwd = (open $tmp)
     if $cwd != $env.PWD and ($cwd | path exists) {
         cd $cwd
