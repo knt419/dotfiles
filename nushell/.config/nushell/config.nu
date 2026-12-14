@@ -22,6 +22,16 @@ let autoload = ($nu.data-dir | path join "vendor/autoload")
 # starship（Omarchy/Windows 共通。条件分岐の外で毎回生成）
 ^starship init nu | save -f ($autoload | path join "starship.nu")
 
+# carapace（補完エンジン。Omarchy/Windows 共通、バイナリが無い環境ではスキップ）
+if (which carapace | is-not-empty) {
+    $env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
+    let bin = (which carapace | get 0.path)
+    let out = ($autoload | path join "carapace.nu")
+    if (not ($out | path exists)) or ((ls $bin | get 0.modified) > (ls $out | get 0.modified)) {
+        ^carapace _carapace nushell | save -f $out
+    }
+}
+
 # --- zoxide / mise（Omarchy のときだけ有効化） --------------------------------
 # コード自体は OS 非依存。Windows でも使いたい場合は下の if を外すだけでよい。
 # 生成ファイルが無い / ツール本体より古いときだけ作り直す（毎回の外部呼び出しを回避）。
@@ -122,7 +132,7 @@ if not ($env | get -o PREFIX | is-empty) and ($env.PREFIX | str contains "com.te
 
 def --env y [...args] {
     let tmp = (mktemp -t "yazi-cwd.XXXXXX")
-    ^yazi ...$args --cwd-file $tmp
+    ^yazi-flow ...$args --cwd-file $tmp
     let cwd = (open $tmp)
     if $cwd != $env.PWD and ($cwd | path exists) {
         cd $cwd
