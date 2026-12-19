@@ -81,7 +81,16 @@ local plugins = {
     {
         'petertriho/nvim-scrollbar',
         event = 'VeryLazy',
-        opts = {},
+        dependencies = {
+                {
+                    "nvim-mini/mini.diff",
+                    version = false,
+                    opts = {},
+                },
+            },
+            opts = {
+                providers = { mini_diff = true },
+            },
     },
     -- {
     --     'tadaa/vimade',
