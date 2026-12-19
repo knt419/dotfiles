@@ -146,7 +146,7 @@ vim.api.nvim_create_autocmd('UIEnter', {
                     list_cmd = 'pager',
                     lua_error = 'pager',
                     lua_print = 'msg',
-                    progress = 'pager',
+                    progress = 'msg',
                     rpc_error = 'pager',
                     quickfix = 'msg',
                     search_cmd = 'cmd',

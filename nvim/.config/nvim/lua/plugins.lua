@@ -81,11 +81,7 @@ local plugins = {
     {
         'petertriho/nvim-scrollbar',
         event = 'VeryLazy',
-        opts = {
-            marks = {
-                Search = { color = 'orange' },
-            }
-        },
+        opts = {},
     },
     -- {
     --     'tadaa/vimade',
